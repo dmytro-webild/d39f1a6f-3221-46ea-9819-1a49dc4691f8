@@ -56,7 +56,9 @@ const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright,
         <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2.5rem,5vw,3.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <motion.a {...rise(0)} href="#" aria-label={brand} className="flex w-fit min-w-0 items-start">
             {logoSrc ? (
-              <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[clamp(2rem,3vw,2.5rem)] w-auto max-w-[60vw] object-contain" />
+              <div className="bg-white px-3 py-1.5 rounded-xl flex items-center justify-center shadow-sm">
+                <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[clamp(2.2rem,3.5vw,2.8rem)] w-auto max-w-[60vw] object-contain" />
+              </div>
             ) : (
               <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.2] tracking-[var(--heading-tracking)] [overflow-wrap:anywhere]">{brand}</p>
             )}

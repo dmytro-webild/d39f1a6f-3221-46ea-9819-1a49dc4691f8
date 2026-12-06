@@ -7,7 +7,8 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="chip" data-card="tray" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarFloatingPill
-          brand="BZG Büro Zentrum"
+          brand="BZG - Büro Zentrum Gera GmbH"
+          logoSrc="https://www.buerozentrum-gera.de/wp-content/uploads/2023/02/LOGO_Buerozentrum_85x33mm-980x381.jpg"
           navItems={[
             {
               name: "Sortiment",
@@ -43,6 +44,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterTrayWordmark
           brand="BZG - Büro Zentrum Gera GmbH"
+          logoSrc="https://www.buerozentrum-gera.de/wp-content/uploads/2023/02/LOGO_Buerozentrum_85x33mm-980x381.jpg"
           wordmark="BZG Büro Zentrum Gera"
           columns={[
             {
