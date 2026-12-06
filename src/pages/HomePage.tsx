@@ -22,15 +22,15 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
         <HeroBoardFrame
           className="bg-transparent"
-          tag="Ihr Partner in Gera"
+          tag="Ihr Büro-Partner in Gera"
           title="BZG - Büro Zentrum Gera GmbH"
-          description="Ergonomische Büromöbel, durchdachte Raumplanung und verlässlicher Lieferservice für Unternehmen in Gera."
+          description="Ergonomische Büromöbel, moderne Büroplanung, Drucktechnik und verlässlicher Service für Business- & Privatkunden."
           primaryButton={{
-            text: "Sortiment ansehen",
+            text: "Leistungen entdecken",
             href: "#gallery-tilt-cards"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/interior-empty-company-office-with-furniture-nobody-it-modern-business-marketing-agency-workspace-with-contemporary-desks-desktop-computers-displaying-financial-charts_482257-38898.jpg"
-          imageAlt="empty modern office workspace"
+          imageSrc="https://www.buerozentrum-gera.de/wp-content/uploads/2023/03/BZG_neu-980x657.png"
+          imageAlt="BZG Büro Zentrum Gera Ausstellungsraum und Büromöbel"
           introDelay={1.2}
           kpis={[
             {
@@ -169,8 +169,8 @@ export default function HomePage() {
             {
               title: "Bedarfsanalyse vor Ort",
               description: "Wir prüfen Ihre Räume direkt vor Ort und planen die optimale Aufteilung.",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-desk-with-notepad-keyboard_23-2148557253.jpg",
-              imageAlt: "Top view of desk with notepad and keyboard"
+              imageSrc: "https://www.buerozentrum-gera.de/wp-content/uploads/2023/03/Buero-980x657.png",
+              imageAlt: "BZG Büroplanung und Beratung"
             },
             {
               title: "Ablauf & Montage",
@@ -193,8 +193,8 @@ export default function HomePage() {
             {
               title: "Lieferung & Fachmontage",
               description: "Ihr geschultes Team bringt Möbel direkt an den Arbeitsplatz.",
-              imageSrc: "https://img.b2bpic.net/free-photo/office-desk-with-computer-screen-desk-chair_23-2148821883.jpg",
-              imageAlt: "Office desk with computer screen and desk chair"
+              imageSrc: "https://www.buerozentrum-gera.de/wp-content/uploads/2023/03/Kontakt-980x657.png",
+              imageAlt: "BZG Lieferung und Service"
             },
             {
               title: "Top Kundenservice",
