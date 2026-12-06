@@ -51,7 +51,7 @@ export default function HomePage() {
             },
             {
               label: "Erfahrung",
-              value: "20+ Jahre"
+              value: "36+ Jahre"
             }
           ]}
         />
