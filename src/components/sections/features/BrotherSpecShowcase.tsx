@@ -46,7 +46,7 @@ export default function BrotherSpecShowcase({
   title = "Brother MFC-L8730CDW",
   subtitle = "Das professionelle 4-in-1 Farblaser-Multifunktionsgerät für Unternehmen in Gera und Region.",
   specDocImageSrc = "https://storage.googleapis.com/webild/users/user_3N6ityH59tAiQdBbk7VS5AfVFb0/uploaded-1797097015675-6ky1jjnl.jpg",
-  productImageSrc = "photo://brother mfc-l8730cdw laser printer office",
+  productImageSrc = "https://img.b2bpic.net/free-photo/young-woman-working-home_329181-4321.jpg",
   specs = [],
   highlights = [],
   primaryCta,
