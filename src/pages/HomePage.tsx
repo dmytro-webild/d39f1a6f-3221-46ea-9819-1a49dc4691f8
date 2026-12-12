@@ -16,8 +16,8 @@ export default function HomePage() {
       <div id="home" data-webild-section="Brother3DHero" data-webild-section-id="Brother3DHero-1" data-section="home">
         <Brother3DHero
           tag="Zertifizierter Brother Fachhandelspartner in Gera"
-          title="Brother Ihr Fachhandelspartner  in Gera"
-          description="Das Büro Zentrum Gera (BZG) ist Ihr kompetenter Fachpartner vor Ort. Im Fokus: Das 4-in-1 Farblaser-Multifunktionsgerät Brother MFC-L8730CDW mit 31 S./Min. Tempo & persönlichem Vor-Ort-Service."
+          title="Brother Kopiergeräte - Ihr Fachhandelspartner  in Gera"
+          description="Das Büro Zentrum Gera (BZG) ist Ihr kompetenter Fachpartner vor Ort. Im Fokus: z.B. Das beliebte 4-in-1 Farblaser-Multifunktionsgerät Brother MFC-L8730CDW mit 31 S./Min. Tempo & persönlichem Vor-Ort-Service."
           primaryButton={{
             text: "Angebot in Gera anfragen",
             href: "#contact-dark-form-card"
@@ -112,7 +112,7 @@ export default function HomePage() {
           items={[
             {
               title: "Warum sollte ich den Brother MFC-L8730CDW beim Büro Zentrum Gera kaufen?",
-              description: "Als autorisierter Brother Fachhandelspartner in Gera bieten wir Ihnen nicht nur faire Preise, sondern auch persönliche Beratung vor Ort, professionelle Netzwerk-Installation und zuverlässigen Garantieservice durch eigene geschulte Techniker."
+              description: "Als autorisierter Brother Fachhandelspartner in Gera bieten wir Ihnen seit über 36 Jahren nicht nur faire Preise, sondern auch persönliche Beratung vor Ort, professionelle Netzwerk-Installation und zuverlässigen Garantieservice durch eigene geschulte Techniker."
             },
             {
               title: "Welche Hauptfunktionen bietet der Brother MFC-L8730CDW?",
