@@ -11,15 +11,19 @@ export default function Layout() {
           logoSrc="https://www.buerozentrum-gera.de/wp-content/uploads/2023/02/LOGO_Buerozentrum_85x33mm-980x381.jpg"
           navItems={[
             {
-              name: "Sortiment",
+              name: "Brother MFC-L8730CDW",
+              href: "#brother-mfc"
+            },
+            {
+              name: "Brother Sortiment",
               href: "#gallery-tilt-cards"
             },
             {
-              name: "Über uns",
+              name: "Brother Fachpartner",
               href: "#about"
             },
             {
-              name: "Leistungen",
+              name: "Service & MPS",
               href: "#services"
             },
             {
@@ -48,44 +52,44 @@ export default function Layout() {
           wordmark="BZG Büro Zentrum Gera"
           columns={[
             {
-              title: "Produkte & Möbel",
+              title: "Brother Produkte",
               links: [
                 {
-                  text: "Büroausstattung",
+                  text: "Brother MFC-L8730CDW",
+                  href: "#brother-mfc"
+                },
+                {
+                  text: "4-in-1 Farblaser Multifunktion",
+                  href: "#brother-mfc"
+                },
+                {
+                  text: "Brother Business Drucker",
                   href: "#gallery-tilt-cards"
                 },
                 {
-                  text: "Ergonomische Bürostühle",
-                  href: "#gallery-tilt-cards"
-                },
-                {
-                  text: "Höhenverstellbare Tische",
-                  href: "#gallery-tilt-cards"
-                },
-                {
-                  text: "Stauraum & Schränke",
+                  text: "Original Brother Toner & Zubehör",
                   href: "#gallery-tilt-cards"
                 }
               ]
             },
             {
-              title: "Unternehmen",
+              title: "Brother Fachpartner Gera",
               links: [
                 {
-                  text: "Über uns",
+                  text: "Über BZG Fachpartner",
                   href: "#about"
                 },
                 {
-                  text: "Service & Beratung",
+                  text: "Vor-Ort Service & Reparatur",
                   href: "#services"
                 },
                 {
-                  text: "Kundenstimmen",
-                  href: "#customers"
+                  text: "Managed Print Services",
+                  href: "#services"
                 },
                 {
-                  text: "Häufige Fragen",
-                  href: "#faq-tray-accordion-1"
+                  text: "Kundenstimmen & Referenzen",
+                  href: "#customers"
                 }
               ]
             },
