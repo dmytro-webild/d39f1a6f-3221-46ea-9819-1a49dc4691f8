@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Zap, Wifi, ShieldCheck, Layers, ArrowRight, Phone } from "lucide-react";
 import { useFitWidth } from "@/components/kit/useFitWidth";
+import CutoutPrinterImage from "@/components/ui/CutoutPrinterImage";
 
 type Brother3DHeroProps = {
   tag?: string;
@@ -134,7 +135,7 @@ export default function Brother3DHero({
           style={{ perspective: 1200 }}
         >
           {/* Subtle Ambient Radial Floor Base */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[300px] sm:size-[440px] rounded-full bg-foreground/10 blur-[80px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[320px] sm:size-[480px] rounded-full bg-accent/20 blur-[90px] pointer-events-none" />
 
           {/* 3D Perspective Card Container */}
           <motion.div
@@ -150,58 +151,58 @@ export default function Brother3DHero({
             style={{
               transformStyle: "preserve-3d",
             }}
-            className="relative flex flex-col items-center justify-center rounded-[var(--radius-card)] bg-card/60 p-6 sm:p-12 border border-foreground/20 backdrop-blur-md shadow-2xl"
+            className="relative flex flex-col items-center justify-center rounded-[var(--radius-card)] bg-card/60 p-6 sm:p-12 border border-accent/30 backdrop-blur-md shadow-2xl"
           >
-            {/* Hairline Corner Ticks */}
-            <div className="absolute top-2 left-2 size-3 border-t border-l border-foreground/40 pointer-events-none" />
-            <div className="absolute top-2 right-2 size-3 border-t border-r border-foreground/40 pointer-events-none" />
-            <div className="absolute bottom-2 left-2 size-b border-b border-l border-foreground/40 pointer-events-none" />
-            <div className="absolute bottom-2 right-2 size-b border-b border-r border-foreground/40 pointer-events-none" />
+            {/* Hairline Corner Ticks with Schmuckfarbe Accent */}
+            <div className="absolute top-2 left-2 size-3 border-t border-l border-accent/60 pointer-events-none" />
+            <div className="absolute top-2 right-2 size-3 border-t border-r border-accent/60 pointer-events-none" />
+            <div className="absolute bottom-2 left-2 size-b border-b border-l border-accent/60 pointer-events-none" />
+            <div className="absolute bottom-2 right-2 size-b border-b border-r border-accent/60 pointer-events-none" />
 
-            {/* Central Printer Image */}
+            {/* Central Printer Image (Freigestellt / Isolated) */}
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
               style={{ transform: "translateZ(30px)" }}
               className="relative z-10 flex justify-center items-center py-2"
             >
-              <img
+              <CutoutPrinterImage
                 src={printerImageSrc}
                 alt="Brother MFC-L8730CDW Farblaser-Multifunktionsgerät"
-                className="h-auto max-h-[340px] sm:max-h-[420px] w-auto object-contain filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.35)]"
+                className="h-auto max-h-[340px] sm:max-h-[420px] w-auto object-contain filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.6)]"
               />
             </motion.div>
 
-            {/* Floating 3D Spec Badges */}
+            {/* Floating 3D Spec Badges with Schmuckfarbe Accents */}
             <motion.div
               style={{ transform: "translateZ(50px)" }}
-              className="absolute -top-4 left-4 sm:left-8 hidden sm:flex items-center gap-2 rounded-full border border-foreground/20 bg-background/90 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md"
+              className="absolute -top-4 left-4 sm:left-8 hidden sm:flex items-center gap-2 rounded-full border border-accent/40 bg-background/95 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md"
             >
-              <Zap className="size-4 text-foreground/80" />
+              <Zap className="size-4 text-accent" />
               <span>31 S./Min. Tempo</span>
             </motion.div>
 
             <motion.div
               style={{ transform: "translateZ(50px)" }}
-              className="absolute -top-4 right-4 sm:right-8 hidden sm:flex items-center gap-2 rounded-full border border-foreground/20 bg-background/90 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md"
+              className="absolute -top-4 right-4 sm:right-8 hidden sm:flex items-center gap-2 rounded-full border border-accent/40 bg-background/95 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md"
             >
-              <Layers className="size-4 text-foreground/80" />
+              <Layers className="size-4 text-accent" />
               <span>4-in-1 ADF + Duplex</span>
             </motion.div>
 
             <motion.div
               style={{ transform: "translateZ(50px)" }}
-              className="absolute -bottom-4 left-4 sm:left-8 hidden sm:flex items-center gap-2 rounded-full border border-foreground/20 bg-background/90 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md"
+              className="absolute -bottom-4 left-4 sm:left-8 hidden sm:flex items-center gap-2 rounded-full border border-accent/40 bg-background/95 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md"
             >
-              <Wifi className="size-4 text-foreground/80" />
+              <Wifi className="size-4 text-accent" />
               <span>WLAN, LAN & NFC</span>
             </motion.div>
 
             <motion.div
               style={{ transform: "translateZ(50px)" }}
-              className="absolute -bottom-4 right-4 sm:right-8 hidden sm:flex items-center gap-2 rounded-full border border-foreground/20 bg-background/90 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md"
+              className="absolute -bottom-4 right-4 sm:right-8 hidden sm:flex items-center gap-2 rounded-full border border-accent/40 bg-background/95 px-4 py-2 text-xs font-medium text-foreground shadow-lg backdrop-blur-md"
             >
-              <ShieldCheck className="size-4 text-foreground/80" />
+              <ShieldCheck className="size-4 text-accent" />
               <span>Fachpartner Gera</span>
             </motion.div>
           </motion.div>

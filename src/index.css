@@ -8,40 +8,41 @@
 }
 
 :root {
-  --primary-cta: #0a0a0a;
+  --primary-cta: #900c3f;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #dcdcdc;
-  --secondary-cta-text: #0a0a0a;
-  --background-accent: #0a0a0a;
+  --secondary-cta: rgba(255, 255, 255, 0.08);
+  --secondary-cta-text: #ffffff;
+  --background-accent: #00e5ff;
 
-  --background: #ebebeb;
-  --foreground: #000000;
-  --card: #e2e2e2;
-  --card-foreground: var(--foreground);
+  --background: #1a0210;
+  --foreground: #fcfcfc;
+  --card: #2a041a;
+  --card-foreground: #ffffff;
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #e2e2e2;
-  --muted-foreground: #5c5c5c;
-  --accent: var(--background-accent);
-  --accent-foreground: #ffffff;
-  --deep: #0a0a0a;
+  --muted: #3b0625;
+  --muted-foreground: #e5a8cb;
+  --accent: #00e5ff;
+  --accent-foreground: #080d14;
+  --deep: #0e0109;
   --deep-foreground: #ffffff;
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
-  --border: #c4c4c4;
-  --input: #c4c4c4;
-  --ring: var(--primary-cta);
-  --tint-1: #767676;
-  --tint-2: #999999;
-  --tint-3: #bcbcbc;
-  --backdrop-shade: 0 0 0;
+  --border: rgba(144, 12, 63, 0.4);
+  --input: rgba(144, 12, 63, 0.5);
+  --ring: #00e5ff;
+  --tint-1: #00e5ff;
+  --tint-2: #900c3f;
+  --tint-3: #580628;
+  --backdrop-shade: 144 12 63;
   --backdrop-light:
-    radial-gradient(ellipse 55% 95% at 100% 0%, rgb(var(--backdrop-shade) / calc(0.3 * var(--backdrop-strength, 1))) 0%, rgb(var(--backdrop-shade) / calc(0.08 * var(--backdrop-strength, 1))) 60%, transparent 100%),
-    linear-gradient(125deg, transparent 8%, rgb(var(--backdrop-shade) / calc(0.14 * var(--backdrop-strength, 1))) 28%, transparent 48%);
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(144, 12, 63, 0.5) 0%, rgba(0, 229, 255, 0.12) 50%, transparent 100%),
+    radial-gradient(ellipse 70% 50% at 100% 100%, rgba(144, 12, 63, 0.35) 0%, transparent 100%),
+    linear-gradient(180deg, #190210 0%, #29041b 50%, #15020d 100%);
   --backdrop-deep-shade: 255 255 255;
   --backdrop-deep:
     radial-gradient(ellipse 55% 95% at 100% 0%, rgb(var(--backdrop-deep-shade) / 0.12) 0%, rgb(var(--backdrop-deep-shade) / 0.03) 60%, transparent 100%),
