@@ -26,7 +26,7 @@ export default function HomePage() {
             text: "Telefonische Beratung: 0365 28700",
             href: "tel:036528700"
           }}
-          printerImageSrc="https://storage.googleapis.com/webild/users/user_3N6ityH59tAiQdBbk7VS5AfVFb0/uploaded-1797100365318-o3wkift8.png"
+          printerImageSrc="https://storage.googleapis.com/webild/users/user_3N6ityH59tAiQdBbk7VS5AfVFb0/uploaded-1797104140498-y1i48x5a.png"
         />
       </div>
 
