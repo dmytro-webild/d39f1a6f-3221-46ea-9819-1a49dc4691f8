@@ -1,17 +1,9 @@
 import { useId, useState } from "react";
-import { Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import MakroTitle from "@/components/kit/MakroTitle";
-import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-const SPRING = { type: "spring", bounce: 0.2, duration: 1 } as const;
-const OPEN_SPRING = { type: "spring", stiffness: 500, damping: 60, mass: 1 } as const;
-const HEADER_VIEW = { once: true, margin: "0px 0px -8% 0px" } as const;
-const ITEM_VIEW = { once: true, margin: "0px 0px -10% 0px" } as const;
 
 type FaqItem = { title: string; description: string };
 
@@ -20,7 +12,7 @@ type HelpCard = {
   title: string;
   description?: string;
   cta: { text: string; href: string };
-  imageSrc: string;
+  imageSrc?: string;
   imageAlt?: string;
 };
 
@@ -34,49 +26,70 @@ type FaqTrayAccordionProps = {
   className?: string;
 };
 
-const FaqTrayAccordion = ({ tag, title, highlight, items, help, ariaLabel, className }: FaqTrayAccordionProps) => {
+const EASE = [0.19, 1, 0.22, 1] as const;
+
+export default function FaqTrayAccordion({
+  tag,
+  title,
+  highlight,
+  items,
+  help,
+  ariaLabel,
+  className,
+}: FaqTrayAccordionProps) {
   const reduce = useReducedMotion();
   const baseId = useId();
   const [open, setOpen] = useState<number | null>(0);
 
+  const fullTitle = [title, highlight].filter(Boolean).join(" ");
+
   return (
-    <section aria-label={ariaLabel ?? [title, highlight].filter(Boolean).join(" ")} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center">
+    <section
+      aria-label={ariaLabel ?? fullTitle}
+      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground bg-background", className)}
+    >
+      <div className="mx-auto flex w-[var(--container)] flex-col">
+        {/* Header Label / Counter */}
         {tag && (
           <motion.p
-            initial={reduce ? false : { opacity: 0, y: 24 }}
+            initial={reduce ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={HEADER_VIEW}
-            transition={SPRING}
-            className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] leading-[1.5] text-secondary-foreground whitespace-nowrap"
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: EASE }}
+            className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-foreground/40 font-mono mb-2"
           >
             {tag}
           </motion.p>
         )}
-        <MakroTitle
-          text={title}
-          highlight={highlight}
-          className="mt-5 max-w-[16em] text-center text-[length:var(--text-h1)] leading-[1.2] tracking-[var(--heading-tracking)]"
-        />
-        <div
-          className={cn(
-            "mt-[clamp(2.5rem,5vw,3.5rem)] grid w-full grid-cols-1 gap-2",
-            help && "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]",
-          )}
+
+        {/* Uppercase Display Title */}
+        <motion.h2
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.05 }}
+          className="max-w-[20ch] font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] uppercase leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] font-light"
         >
-          <ul className={cn("flex min-w-0 flex-col gap-2", help && "lg:order-2")}>
+          {fullTitle}
+        </motion.h2>
+
+        {/* Content Layout */}
+        <div className={cn("mt-[clamp(2.5rem,5vw,4rem)] grid w-full grid-cols-1 gap-8", help && "lg:grid-cols-12")}>
+          {/* FAQ Accordion List */}
+          <ul className={cn("w-full border-b border-foreground/15", help ? "lg:col-span-8" : "lg:col-span-12")}>
             {items.map((item, index) => {
               const isOpen = open === index;
               const panelId = `${baseId}-panel-${index}`;
               const buttonId = `${baseId}-button-${index}`;
+
               return (
                 <motion.li
                   key={`${index}-${item.title}`}
-                  initial={reduce ? false : { opacity: 0, y: 48 }}
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={ITEM_VIEW}
-                  transition={{ ...SPRING, delay: Math.min(index, 4) * 0.06 }}
-                  className="rounded-[var(--radius-image)] bg-card text-card-foreground"
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, ease: EASE, delay: Math.min(index, 4) * 0.05 }}
+                  className="border-t border-foreground/15"
                 >
                   <h3>
                     <button
@@ -85,32 +98,33 @@ const FaqTrayAccordion = ({ tag, title, highlight, items, help, ariaLabel, class
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpen(isOpen ? null : index)}
-                      className="flex w-full cursor-pointer items-start justify-between gap-6 px-[clamp(1.25rem,2.6vw,2.25rem)] py-[clamp(1.25rem,2.2vw,1.75rem)] text-left text-[length:calc(var(--text-h3)*0.75)] leading-[1.4] tracking-[-0.02em] text-balance [overflow-wrap:anywhere]"
+                      className="grid w-full cursor-pointer grid-cols-[2.25rem_1fr_auto] items-baseline gap-4 py-5 text-left transition-colors duration-300 hover:text-foreground/80"
                     >
-                      {item.title}
-                      <Plus
-                        aria-hidden="true"
-                        strokeWidth={1.25}
-                        className={cn(
-                          "mt-[0.15em] size-6 shrink-0 text-muted-foreground transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)]",
-                          isOpen && "rotate-45 text-foreground",
-                        )}
-                      />
+                      <span className="font-mono text-[length:var(--text-label)] text-foreground/40">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase tracking-wide text-foreground leading-[1.3]">
+                        {item.title}
+                      </span>
+                      <span className={cn("font-mono text-lg text-foreground/60 transition-transform duration-300", isOpen && "rotate-45 text-foreground")}>
+                        +
+                      </span>
                     </button>
                   </h3>
+
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
                         id={panelId}
                         role="region"
                         aria-labelledby={buttonId}
-                        initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                        animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+                        initial={reduce ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
                         exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                        transition={OPEN_SPRING}
+                        transition={{ duration: 0.5, ease: EASE }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-[40em] px-[clamp(1.25rem,2.6vw,2.25rem)] pb-[clamp(1.25rem,2.2vw,1.75rem)] text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
+                        <p className="pb-6 pl-13 pr-6 text-[length:var(--text-body)] leading-[1.65] text-muted-foreground">
                           {item.description}
                         </p>
                       </motion.div>
@@ -120,40 +134,38 @@ const FaqTrayAccordion = ({ tag, title, highlight, items, help, ariaLabel, class
               );
             })}
           </ul>
+
+          {/* Optional Help Sidebar Card */}
           {help && (
             <motion.div
-              initial={reduce ? false : { opacity: 0, y: 48 }}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={ITEM_VIEW}
-              transition={{ ...SPRING, delay: 0.1 }}
-              className="flex min-w-0 flex-col gap-6 self-start rounded-[var(--radius-image)] bg-card text-card-foreground p-[clamp(1.25rem,2.2vw,1.75rem)] lg:sticky lg:top-24 lg:order-1"
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
+              className="flex flex-col justify-between border border-foreground/20 bg-card/40 p-6 lg:col-span-4 lg:self-start"
             >
-              <Media
-                src={help.imageSrc}
-                alt={help.imageAlt ?? ""}
-                aria-hidden={help.imageAlt ? undefined : true}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/3] w-full rounded-[calc(var(--radius-image)*0.75)] object-cover lg:aspect-[4/5]"
-              />
-              <div className="flex flex-col items-start">
+              <div>
                 {help.label && (
-                  <p className="rounded-full bg-background px-3.5 py-1 text-[length:var(--text-label)] leading-[1.5] text-foreground whitespace-nowrap">{help.label}</p>
+                  <p className="mb-2 font-mono text-[length:var(--text-label)] uppercase tracking-wider text-foreground/40">
+                    {help.label}
+                  </p>
                 )}
-                <h3 className={cn("text-[length:calc(var(--text-h3)*0.75)] leading-[1.35] tracking-[-0.02em] text-balance [overflow-wrap:anywhere]", help.label && "mt-4")}>
+                <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase tracking-wide text-foreground mb-3">
                   {help.title}
                 </h3>
-                {help.description && <p className="mt-3 text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{help.description}</p>}
-                <a href={help.cta.href} className="btn-primary mt-6">
-                  {help.cta.text}
-                </a>
+                {help.description && (
+                  <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">
+                    {help.description}
+                  </p>
+                )}
               </div>
+              <a href={help.cta.href} className="btn-primary btn-lg mt-6 self-start">
+                <span className="btn-label uppercase tracking-wider">{help.cta.text}</span>
+              </a>
             </motion.div>
           )}
         </div>
       </div>
     </section>
   );
-};
-
-export default FaqTrayAccordion;
+}

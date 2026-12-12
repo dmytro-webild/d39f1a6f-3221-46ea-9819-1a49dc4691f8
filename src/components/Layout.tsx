@@ -11,28 +11,20 @@ export default function Layout() {
           logoSrc="https://www.buerozentrum-gera.de/wp-content/uploads/2023/02/LOGO_Buerozentrum_85x33mm-980x381.jpg"
           navItems={[
             {
+              name: "Start",
+              href: "#home"
+            },
+            {
               name: "Brother MFC-L8730CDW",
               href: "#brother-mfc"
             },
             {
-              name: "Brother Sortiment",
-              href: "#gallery-tilt-cards"
-            },
-            {
-              name: "Brother Fachpartner",
-              href: "#about"
-            },
-            {
-              name: "Service & MPS",
-              href: "#services"
-            },
-            {
-              name: "Referenzen",
-              href: "#customers"
-            },
-            {
               name: "FAQ",
-              href: "#faq-tray-accordion-1"
+              href: "#faq"
+            },
+            {
+              name: "Angebot anfragen",
+              href: "#contact-dark-form-card"
             }
           ]}
           cta={{
@@ -52,10 +44,10 @@ export default function Layout() {
           wordmark="BZG Büro Zentrum Gera"
           columns={[
             {
-              title: "Brother Produkte",
+              title: "Brother MFC-L8730CDW",
               links: [
                 {
-                  text: "Brother MFC-L8730CDW",
+                  text: "Highlights & Spezifikation",
                   href: "#brother-mfc"
                 },
                 {
@@ -63,38 +55,30 @@ export default function Layout() {
                   href: "#brother-mfc"
                 },
                 {
-                  text: "Brother Business Drucker",
-                  href: "#gallery-tilt-cards"
-                },
-                {
-                  text: "Original Brother Toner & Zubehör",
-                  href: "#gallery-tilt-cards"
+                  text: "Häufige Fragen & Antworten",
+                  href: "#faq"
                 }
               ]
             },
             {
-              title: "Brother Fachpartner Gera",
+              title: "BZG Fachpartner Gera",
               links: [
                 {
-                  text: "Über BZG Fachpartner",
-                  href: "#about"
-                },
-                {
-                  text: "Vor-Ort Service & Reparatur",
-                  href: "#services"
+                  text: "Vor-Ort Service in Gera",
+                  href: "#contact-dark-form-card"
                 },
                 {
                   text: "Managed Print Services",
-                  href: "#services"
+                  href: "#brother-mfc"
                 },
                 {
-                  text: "Kundenstimmen & Referenzen",
-                  href: "#customers"
+                  text: "Angebot anfordern",
+                  href: "#contact-dark-form-card"
                 }
               ]
             },
             {
-              title: "Kontakt",
+              title: "Kontakt & Anfahrt",
               links: [
                 {
                   text: "Altenburger Str. 90, 07546 Gera",

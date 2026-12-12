@@ -1,9 +1,5 @@
-import HeroBoardFrame from "@/components/sections/hero/HeroBoardFrame";
+import Brother3DHero from "@/components/sections/hero/Brother3DHero";
 import BrotherSpecShowcase from "@/components/sections/features/BrotherSpecShowcase";
-import GalleryTiltCards from "@/components/sections/gallery/GalleryTiltCards";
-import AboutStatementIconRow from "@/components/sections/about/AboutStatementIconRow";
-import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
-import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactDarkFormCard from "@/components/sections/contact/ContactDarkFormCard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
@@ -16,51 +12,30 @@ export default function HomePage() {
 
       <LoaderChipFill label="BZG – Ihr Brother Fachpartner in Gera" />
 
-      <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
-        <HeroBoardFrame
-          className="bg-transparent"
-          tag="Führender Brother Fachhandelspartner in Gera"
-          title="Brother Premium-Drucksysteme & Service in der Region Gera"
-          description="Das Büro Zentrum Gera (BZG) ist Ihr zertifizierter Ansprechpartner für Brother Produkte. Im Fokus: Das leistungsstarke Brother MFC-L8730CDW 4-in-1 Farblaser-Multifunktionsgerät mit exzellentem Vor-Ort-Service."
+      {/* Central 3D Showcase Hero */}
+      <div id="home" data-webild-section="Brother3DHero" data-webild-section-id="Brother3DHero-1" data-section="home">
+        <Brother3DHero
+          tag="Zertifizierter Brother Fachhandelspartner in Gera"
+          title="Brother MFC-L8730CDW – Der Farblaser-Profi in Gera"
+          description="Das Büro Zentrum Gera (BZG) ist Ihr kompetenter Fachpartner vor Ort. Im Fokus: Das 4-in-1 Farblaser-Multifunktionsgerät Brother MFC-L8730CDW mit 31 S./Min. Tempo & persönlichem Vor-Ort-Service."
           primaryButton={{
-            text: "Brother MFC-L8730CDW entdecken",
-            href: "#brother-mfc"
-          }}
-          secondaryButton={{
-            text: "Angebot in Gera anfordern",
+            text: "Angebot in Gera anfragen",
             href: "#contact-dark-form-card"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/empty-company-desk-with-landline-phone-documents-work-financial-strategy-with-business-charts-startup-growth-nobody-table-with-professional-computer-close-up_482257-46115.jpg?_wi=1"
-          imageAlt="Empty company desk with landline phone and documents to work on financial strategy with business charts for startup grow"
-          introDelay={1.2}
-          kpis={[
-            {
-              label: "Druckgeschwindigkeit",
-              value: "31 S./Min.",
-              delta: "Farbe & S/W"
-            },
-            {
-              label: "Brother Fachpartner",
-              value: "Region Gera",
-              delta: "Vor-Ort-Service"
-            },
-            {
-              label: "Google Bewertung",
-              value: "4,8 / 5",
-              delta: "32 Rezensionen"
-            }
-          ]}
+          secondaryButton={{
+            text: "Telefonische Beratung: 0365 28700",
+            href: "tel:036528700"
+          }}
+          printerImageSrc="https://storage.googleapis.com/webild/users/user_3N6ityH59tAiQdBbk7VS5AfVFb0/uploaded-1797100365318-o3wkift8.png"
         />
       </div>
 
-      {/* Central Highlight: Brother MFC-L8730CDW Technical Specifications */}
+      {/* Central Technical Specs Showcase */}
       <div id="brother-mfc" data-webild-section="BrotherSpecShowcase" data-webild-section-id="BrotherSpecShowcase-1" data-section="brother-mfc">
         <BrotherSpecShowcase
-          tag="Zentrales Highlight & Empfehlung"
-          title="Brother MFC-L8730CDW"
-          subtitle="Das professionelle 4-in-1 Farblaser-Multifunktionsgerät für maximale Effizienz im Büroalltag – präsentiert vom Büro Zentrum Gera."
-          specDocImageSrc="https://storage.googleapis.com/webild/users/user_3N6ityH59tAiQdBbk7VS5AfVFb0/uploaded-1797097015675-6ky1jjnl.jpg"
-          productImageSrc="https://img.b2bpic.net/free-photo/young-woman-working-home_329181-4321.jpg"
+          tag="Technische Highlight-Spezifikation"
+          title="Brother MFC-L8730CDW im Detail"
+          subtitle="Maximale Effizienz, hervorragende Druckqualität und niedrige Betriebskosten für Unternehmen in Gera."
           specs={[
             {
               icon: "printer",
@@ -128,220 +103,8 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="gallery-tilt-cards" data-webild-section="GalleryTiltCards" data-webild-section-id="GalleryTiltCards-1" data-section="gallery-tilt-cards">
-        <GalleryTiltCards
-          tag="Brother Sortiment bei BZG"
-          title="Brother Lösungen für Unternehmen in Gera"
-          description="Entdecken Sie moderne Drucksysteme, Multifunktionsgeräte und erstklassigen Service aus einer Hand."
-          linkLabel="Beratung anfragen"
-          ariaLabel="Überblick des Brother Produktsortiments beim Büro Zentrum Gera"
-          items={[
-            {
-              title: "Brother MFC-L8730CDW",
-              tag: "4-in-1 Highlight",
-              description: "Farblaser-Multifunktionsgerät mit 31 S./Min., Duplex & NFC für anspruchsvolle Arbeitsgruppen.",
-              href: "#brother-mfc",
-              imageSrc: "https://img.b2bpic.net/free-photo/empty-company-desk-with-landline-phone-documents-work-financial-strategy-with-business-charts-startup-growth-nobody-table-with-professional-computer-close-up_482257-46115.jpg?_wi=2",
-              imageAlt: "Empty company desk with landline phone and documents to work on financial strategy with business charts for startup grow"
-            },
-            {
-              title: "Mono- & Farblaserdrucker",
-              tag: "Drucksysteme",
-              description: "Leistungsstarke Brother Einzelfunktionsdrucker für hohe Druckvolumen und niedrige Seitenpreise.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/home-printer-based-toner_23-2149287463.jpg",
-              imageAlt: "Home printer based on toner"
-            },
-            {
-              title: "Original Brother Toner & Zubehör",
-              tag: "Verbrauchsmaterial",
-              description: "Schnelle Lieferung von Original-Tonerkassetten und Trommeleinheiten direkt in Gera.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/still-life-cmyk-toners-composition_23-2149120730.jpg",
-              imageAlt: "Still life cmyk toners composition"
-            },
-            {
-              title: "Managed Print Services (MPS)",
-              tag: "Seitenpreisverträge",
-              description: "Automatische Tonerbelieferung und vorausschauende Wartung ohne Aufwand für Ihr Team.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/empty-company-desk-with-landline-phone-documents-work-financial-strategy-with-business-charts-startup-growth-nobody-table-with-professional-computer-close-up_482257-46115.jpg?_wi=3",
-              imageAlt: "Empty company desk with landline phone and documents to work on financial strategy with business charts for startup grow"
-            },
-            {
-              title: "Vor-Ort-Service & Reparatur",
-              tag: "Technischer Support",
-              description: "Eigene geschulte Techniker für schnelle Hilfe, Wartung und Reparatur in der Region Gera.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-still-life-printer-composition_23-2149120733.jpg",
-              imageAlt: "Top view still life printer composition"
-            },
-            {
-              title: "Brother Kopierer Miete & Leasing",
-              tag: "Finanzierung",
-              description: "Flexible Laufzeiten, planbare Monatsraten und All-in-One Wartung für Brother Kopiersysteme in Gera.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/printer-with-white-sheets_1232-570.jpg",
-              imageAlt: "Printer with white sheets"
-            }
-          ]}
-        />
-      </div>
-
-      <div id="about" data-webild-section="AboutStatementIconRow" data-webild-section-id="AboutStatementIconRow-1" data-section="about" data-tone="card">
-        <AboutStatementIconRow
-          className="bg-transparent"
-          title="Als führender Fachhandelspartner für Brother-Produkte in Gera bieten wir Unternehmen persönliche Beratung, erstklassige Geräte und schnellen Vor-Ort-Service."
-          items={[
-            {
-              icon: "user-check",
-              title: "Zertifizierte Brother Fachberatung",
-              description: "Bedarfsgerechte Auswahl von Brother Druckern & Kopiergeräten für Ihre Workflows."
-            },
-            {
-              icon: "building",
-              title: "Komplette Integration",
-              description: "Fachgerechte Installation, Netzwerkeinbindung und Treiberkonfiguration vor Ort."
-            },
-            {
-              icon: "truck",
-              title: "Regionaler Vor-Ort-Support",
-              description: "Schnelle Reaktionszeiten bei Wartung, Reparatur & Tonerlieferung in Gera & Umgebung."
-            }
-          ]}
-        />
-      </div>
-
-      <div id="services" data-webild-section="FeaturesBentoWidgets" data-webild-section-id="FeaturesBentoWidgets-1" data-section="services" data-tone="deep" data-gallery>
-        <FeaturesBentoWidgets
-          className="bg-transparent"
-          tag="Service & Betreuung"
-          title="Warum BZG der beste Brother Partner in Gera ist"
-          description="Von der Beratung über den Aufbau bis zur langfristigen Belieferung – BZG steht für Qualität und Verlässlichkeit."
-          backgroundImageSrc="https://img.b2bpic.net/free-photo/white-d-printing-piece_93675-131715.jpg"
-          items={[
-            {
-              tag: "Highlight",
-              title: "Brother MFC-L8730CDW",
-              description: "4-in-1 Farblaser mit 31 S./Min., Duplex, 512 MB Speicher, NFC und 2.400 x 600 dpi Auflösung.",
-              tags: [
-                "4-in-1",
-                "31 S./Min.",
-                "Duplex",
-                "WLAN / NFC",
-                "PCL6 / BR-Script3"
-              ]
-            },
-            {
-              title: "Regionale Präsenz",
-              description: "Seit über 36 Jahren Ihr vertrauenswürdiger Fachpartner in Gera.",
-              value: "3.800+",
-              valueLabel: "Betreute Systeme in Gera"
-            },
-            {
-              title: "Vor-Ort-Analyse & Teststellung",
-              description: "Wir analysieren Ihr Druckvolumen und testen das optimale Brother Gerät in Ihren Räumen.",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-still-life-printer-composition_23-2149120741.jpg",
-              imageAlt: "Top view still life printer composition"
-            },
-            {
-              title: "Managed Print Service Ablauf",
-              description: "Transparente Kosten, automatische Tonerbelieferung und volle Kostenkontrolle.",
-              rows: [
-                {
-                  label: "Vor-Ort-Bedarfsanalyse",
-                  value: "Kostenlos"
-                },
-                {
-                  label: "Geräte-Installation & Einweisung",
-                  value: "Inklusive"
-                },
-                {
-                  label: "Automatische Toner-Bestellung",
-                  value: "Aktiviert"
-                }
-              ]
-            },
-            {
-              title: "Lieferung & Fachmontage",
-              description: "Geschulte BZG Techniker liefern und konfigurieren Ihr Brother Multifunktionsgerät.",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-couple-home-sharing-tender-moments_23-2149105966.jpg",
-              imageAlt: "Close up on couple at home sharing tender moments"
-            },
-            {
-              title: "Top Kundenzufriedenheit",
-              description: "Hervorragende Bewertungen von Geschäftskunden in Gera.",
-              value: "4.8",
-              valueLabel: "Google Bewertung"
-            }
-          ]}
-        />
-      </div>
-
-      <div id="customers" data-webild-section="TestimonialSpotlightCarousel" data-webild-section-id="TestimonialSpotlightCarousel-1" data-section="customers">
-        <TestimonialSpotlightCarousel
-          tag="Kundenstimmen in Gera"
-          title="Erfahrungen mit Brother & BZG Service"
-          items={[
-            {
-              company: "Kanzlei Dr. Weber & Partner, Gera",
-              quote: "Der Brother MFC-L8730CDW läuft in unserer Kanzlei absolut reibungslos. BZG hat das Gerät innerhalb eines Tages installiert und das Netzwerk perfekt konfiguriert. Hervorragender regionaler Service!",
-              name: "Dr. Michael Weber",
-              role: "Senior Partner",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-architecture-office-business-building-with-glass-window-shape_74190-6435.jpg",
-              imageAlt: "Beautiful architecture office business building with glass window shape",
-              stats: [
-                {
-                  label: "Modell",
-                  value: "Brother MFC-L8730CDW"
-                },
-                {
-                  label: "Service",
-                  value: "Vor-Ort in Gera"
-                }
-              ]
-            },
-            {
-              company: "Geraer Bauplanung GmbH",
-              quote: "Dank der schnellen Druck- und Duplexgeschwindigkeit des Brother MFC-L8730CDW sparen wir täglich wertvolle Zeit. BZG beliefert uns zudem automatisch mit Original-Toner.",
-              name: "Katrin Meyer",
-              role: "Geschäftsführung",
-              imageSrc: "https://img.b2bpic.net/free-photo/detail-shot-patterned-wall_1359-1060.jpg",
-              imageAlt: "Detail shot of patterned wall",
-              stats: [
-                {
-                  label: "Drucktempo",
-                  value: "31 Seiten/Min."
-                },
-                {
-                  label: "Zufriedenheit",
-                  value: "100%"
-                }
-              ]
-            },
-            {
-              company: "Steuerbüro Neumann & Thoss",
-              quote: "Wir schätzen die persönliche Betreuung durch Büro Zentrum Gera. Bei Fragen oder Tonerbedarf ist das Team sofort erreichbar. Die Brother Systeme sind extrem zuverlässig.",
-              name: "Thomas Thoss",
-              role: "Inhaber",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-exterior-building-architecture-with-window-pattern_74190-7339.jpg",
-              imageAlt: "Beautiful exterior building and architecture with window pattern",
-              stats: [
-                {
-                  label: "Reaktionszeit",
-                  value: "Unter 2 Stunden"
-                },
-                {
-                  label: "Partnerschaft",
-                  value: "Langjährig"
-                }
-              ]
-            }
-          ]}
-        />
-      </div>
-
-      <div id="faq-tray-accordion-1" data-webild-section="FaqTrayAccordion" data-webild-section-id="FaqTrayAccordion-1" data-section="faq-tray-accordion-1">
+      {/* FAQ Section */}
+      <div id="faq" data-webild-section="FaqTrayAccordion" data-webild-section-id="FaqTrayAccordion-1" data-section="faq">
         <FaqTrayAccordion
           tag="Häufige Fragen"
           title="Fragen zu Brother Geräten &"
@@ -371,13 +134,12 @@ export default function HomePage() {
             cta: {
               text: "Jetzt Kontakt aufnehmen",
               href: "#contact-dark-form-card"
-            },
-            imageSrc: "https://img.b2bpic.net/free-photo/side-view-printer-desk-office_23-2149628827.jpg",
-            imageAlt: "Side view printer on desk at office"
+            }
           }}
         />
       </div>
 
+      {/* Direct Inquiry Form */}
       <div id="contact-dark-form-card" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact-dark-form-card">
         <ContactDarkFormCard
           title="Angebot für Brother MFC-L8730CDW in Gera anfordern"
@@ -398,8 +160,6 @@ export default function HomePage() {
           sendingText="Wird gesendet..."
           successText="Vielen Dank! Das BZG Team meldet sich umgehend mit Ihrem individuellen Angebot."
           errorText="Fehler beim Senden. Bitte versuchen Sie es erneut oder rufen Sie uns an unter 0365 28700."
-          imageSrc="https://img.b2bpic.net/free-photo/isolated-laser-printer-technology-concept_1194-638654.jpg"
-          imageAlt="isolated laser printer technology concept"
           ariaLabel="Kontaktformular für Brother Produkte im Büro Zentrum Gera"
         />
       </div>
