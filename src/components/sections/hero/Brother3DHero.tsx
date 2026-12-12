@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Zap, Wifi, ShieldCheck, Layers, ArrowRight, Phone } from "lucide-react";
-import { useFitWidth } from "@/components/kit/useFitWidth";
 import CutoutPrinterImage from "@/components/ui/CutoutPrinterImage";
 
 type Brother3DHeroProps = {
@@ -33,10 +32,6 @@ export default function Brother3DHero({
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
 
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const rowRef = useRef<HTMLDivElement>(null);
-  useFitWidth(headingRef, rowRef, title);
-
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reduce || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
@@ -54,7 +49,7 @@ export default function Brother3DHero({
   return (
     <section
       aria-label={ariaLabel}
-      className="relative isolate overflow-hidden bg-background pt-[clamp(6rem,9vw,9rem)] pb-[var(--section-space)] text-foreground flex flex-col justify-center min-h-[90vh]"
+      className="relative isolate overflow-hidden bg-background pt-[clamp(5rem,7vw,7rem)] pb-[var(--section-space)] text-foreground flex flex-col justify-center min-h-[85vh]"
     >
       {/* Background Hero Dial Graphics (From Reference HeroWordmarkDial) */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 size-[min(85vw,650px)] opacity-20">
@@ -82,14 +77,14 @@ export default function Brother3DHero({
           </motion.div>
         )}
 
-        <h1
-          ref={headingRef}
-          className="max-w-[20ch] text-[length:var(--text-display)] uppercase leading-[0.88] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] font-light"
+        <motion.h1
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
+          className="max-w-[28ch] text-[length:var(--text-display)] uppercase leading-[1.05] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] font-light text-balance"
         >
-          <div ref={rowRef} className="inline-block">
-            {title}
-          </div>
-        </h1>
+          {title}
+        </motion.h1>
 
         {description && (
           <motion.p
