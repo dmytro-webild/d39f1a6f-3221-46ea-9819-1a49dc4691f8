@@ -16,7 +16,7 @@ export default function HomePage() {
       <div id="home" data-webild-section="Brother3DHero" data-webild-section-id="Brother3DHero-1" data-section="home">
         <Brother3DHero
           tag="Zertifizierter Brother Fachhandelspartner in Gera"
-          title="Brother MFC-L8730CDW – Der Farblaser-Profi in Gera"
+          title="Brother Ihr Fachhandelspartner  in Gera"
           description="Das Büro Zentrum Gera (BZG) ist Ihr kompetenter Fachpartner vor Ort. Im Fokus: Das 4-in-1 Farblaser-Multifunktionsgerät Brother MFC-L8730CDW mit 31 S./Min. Tempo & persönlichem Vor-Ort-Service."
           primaryButton={{
             text: "Angebot in Gera anfragen",
