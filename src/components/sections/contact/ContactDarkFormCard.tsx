@@ -1,10 +1,7 @@
-import { useId, useRef } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { useId } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useImageReady, usePreloadImages } from "@/components/kit/kitMotion";
-import MakroTitle from "@/components/kit/MakroTitle";
-import { MotionMedia } from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -27,97 +24,136 @@ type ContactDarkFormCardProps = {
   className?: string;
 };
 
-const defaults = { name: "Name", email: "Email", company: "Company", message: "How can we help?" };
-const hints = { name: "Your name", email: "you@email.com", company: "Your company", message: "Tell us a little about what you need." };
-
-const spring = (delay = 0) => ({ type: "spring" as const, bounce: 0.2, duration: 1, delay });
-
-const ImagePanel = ({ src, alt, reduce }: { src: string; alt: string; reduce: boolean | null }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const ready = useImageReady(ref, inView);
-  const go = inView && ready;
-  return (
-    <motion.div
-      ref={ref}
-      initial={reduce ? false : { opacity: 0, y: 72 }}
-      animate={go ? { opacity: 1, y: 0 } : undefined}
-      transition={spring(0.2)}
-      className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[var(--radius-card)] lg:aspect-auto"
-    >
-      <MotionMedia
-        src={src}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        initial={reduce ? false : { scale: 1.18 }}
-        animate={go ? { scale: 1 } : undefined}
-        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-        className="absolute inset-0 size-full object-cover"
-      />
-    </motion.div>
-  );
+const defaults = { name: "Name", email: "E-Mail-Adresse", company: "Firma / Organisation", message: "Ihre Nachricht" };
+const hints = {
+  name: "z. B. Michael Weber",
+  email: "info@buerozentrum-gera.de",
+  company: "Ihre Firma in Gera",
+  message: "Wie können wir Ihnen bezüglich des Brother MFC-L8730CDW helfen?",
 };
 
-const ContactDarkFormCard = ({
+const EASE = [0.19, 1, 0.22, 1] as const;
+
+export default function ContactDarkFormCard({
   title,
-  formTitle,
+  formTitle = "Beratung & Angebot anfragen",
   fields,
   placeholders,
-  submitText = "Send message",
-  successText = "Thank you, we will be in touch soon.",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
+  submitText = "Angebot jetzt anfordern",
+  successText = "Vielen Dank! Wir melden uns umgehend bei Ihnen.",
+  sendingText = "Wird gesendet...",
+  errorText = "Fehler beim Senden, bitte erneut versuchen",
   onSubmit,
-  imageSrc,
-  imageAlt = "",
   ariaLabel,
   className,
-}: ContactDarkFormCardProps) => {
+}: ContactDarkFormCardProps) {
   const uid = useId();
   const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  usePreloadImages(sectionRef);
-  const form = useSiteForm((fields) =>
+
+  const form = useSiteForm((data) =>
     onSubmit?.({
-      name: fields.name ?? "",
-      email: fields.email ?? "",
-      company: fields.company ?? "",
-      message: fields.message ?? "",
+      name: data.name ?? "",
+      email: data.email ?? "",
+      company: data.company ?? "",
+      message: data.message ?? "",
     }),
   );
+
   const labels = { ...defaults, ...fields };
   const holders = { ...hints, ...placeholders };
 
+  const inputStyle =
+    "w-full border-0 border-b border-foreground/25 bg-transparent pb-3 pt-2 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-foreground/35 focus:border-foreground disabled:opacity-60";
+
   return (
-    <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className={cn("mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3rem)] lg:grid-cols-2", !imageSrc && "lg:gap-x-[clamp(2rem,6vw,6rem)]")}>
-        <div className={cn("@container min-w-0", imageSrc && "lg:col-span-2")}>
-          <MakroTitle
-            text={title}
-            className={cn(
-              "text-[length:min(var(--text-h1)*1.15,11cqw)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]",
-              imageSrc ? "max-w-[18ch]" : "max-w-[12ch]",
-            )}
-          />
+    <section
+      aria-label={ariaLabel ?? title}
+      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground bg-background", className)}
+    >
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+        {/* Left Column: Title & Contact Details */}
+        <div className="flex flex-col lg:col-span-5">
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: EASE }}
+            className="mb-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-foreground/40"
+          >
+            Kontakt & Angebot
+          </motion.p>
+
+          <motion.h2
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.05 }}
+            className="font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] uppercase leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] font-light text-foreground"
+          >
+            {title}
+          </motion.h2>
+
+          {/* Hairline Contact Info Items */}
+          <div className="mt-10 flex flex-col gap-6 border-t border-foreground/15 pt-6">
+            <div>
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-foreground/40 mb-1">
+                Ansprechpartner Gera
+              </p>
+              <p className="font-mono text-[length:var(--text-body)] font-semibold text-foreground">
+                Büro Zentrum Gera GmbH
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-foreground/40 mb-1">
+                Adresse
+              </p>
+              <p className="text-[length:var(--text-body)] text-foreground">
+                Altenburger Str. 90, 07546 Gera
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-foreground/40 mb-1">
+                Telefon & Fax
+              </p>
+              <p className="font-mono text-[length:var(--text-body)] font-semibold text-foreground">
+                <a href="tel:036528700" className="underline decoration-foreground/20 hover:decoration-foreground">
+                  0365 28700
+                </a>
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-foreground/40 mb-1">
+                E-Mail
+              </p>
+              <p className="text-[length:var(--text-body)] text-foreground">
+                <a href="mailto:info@buerozentrum-gera.de" className="underline decoration-foreground/20 hover:decoration-foreground">
+                  info@buerozentrum-gera.de
+                </a>
+              </p>
+            </div>
+          </div>
         </div>
+
+        {/* Right Column: Hairline Form Card */}
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 72 }}
+          initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          transition={spring(0.1)}
-          className="flex min-w-0 flex-col rounded-[var(--radius-card)] bg-deep p-2 text-deep-foreground"
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
+          className="border border-foreground/20 bg-card/40 p-6 sm:p-10 lg:col-span-7"
         >
           {formTitle && (
-            <h3 className="px-[clamp(1rem,3vw,2.25rem)] pb-[clamp(1.25rem,2.4vw,2rem)] pt-[clamp(1.25rem,2.6vw,2.25rem)] text-balance text-[length:var(--text-h3)] leading-[1.2] tracking-[-0.03em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
+            <h3 className="mb-8 font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase tracking-wide text-foreground">
               {formTitle}
             </h3>
           )}
-          <form onSubmit={form.onSubmit} className="flex flex-1 flex-col gap-[clamp(1.5rem,2.6vw,2.25rem)] rounded-[calc(var(--radius-card)-0.5rem)] bg-card px-[clamp(1rem,3vw,2.25rem)] py-[clamp(1.5rem,3vw,2.5rem)] text-card-foreground">
+
+          <form onSubmit={form.onSubmit} className="flex flex-col gap-6">
             {form.honeypot}
-            <div className="grid grid-cols-1 gap-[clamp(1.5rem,2.6vw,2.25rem)] sm:grid-cols-2">
-              <div className="flex min-w-0 flex-col gap-2">
-                <label htmlFor={`${uid}-name`} className="text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="flex flex-col gap-1">
+                <label htmlFor={`${uid}-name`} className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-foreground/60">
                   {labels.name}
                 </label>
                 <input
@@ -127,11 +163,12 @@ const ContactDarkFormCard = ({
                   autoComplete="name"
                   placeholder={holders.name}
                   disabled={form.sent}
-                  className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground disabled:opacity-60"
+                  className={inputStyle}
                 />
               </div>
-              <div className="flex min-w-0 flex-col gap-2">
-                <label htmlFor={`${uid}-email`} className="text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">
+
+              <div className="flex flex-col gap-1">
+                <label htmlFor={`${uid}-email`} className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-foreground/60">
                   {labels.email}
                 </label>
                 <input
@@ -142,12 +179,13 @@ const ContactDarkFormCard = ({
                   autoComplete="email"
                   placeholder={holders.email}
                   disabled={form.sent}
-                  className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground disabled:opacity-60"
+                  className={inputStyle}
                 />
               </div>
             </div>
-            <div className="flex min-w-0 flex-col gap-2">
-              <label htmlFor={`${uid}-company`} className="text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">
+
+            <div className="flex flex-col gap-1">
+              <label htmlFor={`${uid}-company`} className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-foreground/60">
                 {labels.company}
               </label>
               <input
@@ -156,11 +194,12 @@ const ContactDarkFormCard = ({
                 autoComplete="organization"
                 placeholder={holders.company}
                 disabled={form.sent}
-                className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground disabled:opacity-60"
+                className={inputStyle}
               />
             </div>
-            <div className="flex min-w-0 flex-col gap-2">
-              <label htmlFor={`${uid}-message`} className="text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">
+
+            <div className="flex flex-col gap-1">
+              <label htmlFor={`${uid}-message`} className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-foreground/60">
                 {labels.message}
               </label>
               <textarea
@@ -170,21 +209,29 @@ const ContactDarkFormCard = ({
                 rows={4}
                 placeholder={holders.message}
                 disabled={form.sent}
-                className="w-full min-w-0 resize-none border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] leading-[1.5] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground disabled:opacity-60"
+                className={cn(inputStyle, "resize-none")}
               />
             </div>
-            <div className="mt-auto flex flex-col gap-3">
-              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full disabled:cursor-default disabled:opacity-60">
-                {form.sending ? sendingText : form.failed ? errorText : submitText}
+
+            <div className="mt-4 flex flex-col gap-3">
+              <button
+                type="submit"
+                disabled={form.sent || form.sending}
+                aria-live="polite"
+                className="btn-primary btn-lg w-full disabled:opacity-50"
+              >
+                <span className="btn-label uppercase tracking-wider">
+                  {form.sending ? sendingText : form.failed ? errorText : submitText}
+                </span>
               </button>
+
               <AnimatePresence>
                 {form.sent && (
                   <motion.p
                     role="status"
-                    initial={reduce ? false : { opacity: 0, y: 12 }}
+                    initial={reduce ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={spring()}
-                    className="text-center text-[length:var(--text-body)] leading-[1.5] text-muted-foreground [overflow-wrap:anywhere]"
+                    className="mt-2 text-center text-[length:var(--text-body)] text-muted-foreground"
                   >
                     {successText}
                   </motion.p>
@@ -193,10 +240,7 @@ const ContactDarkFormCard = ({
             </div>
           </form>
         </motion.div>
-        {imageSrc && <ImagePanel src={imageSrc} alt={imageAlt} reduce={reduce} />}
       </div>
     </section>
   );
-};
-
-export default ContactDarkFormCard;
+}
