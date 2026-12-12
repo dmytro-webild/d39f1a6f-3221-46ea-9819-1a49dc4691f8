@@ -30,8 +30,8 @@ export default function HomePage() {
             text: "Angebot in Gera anfordern",
             href: "#contact-dark-form-card"
           }}
-          imageSrc="photo://brother laser printer office copier multifunktion"
-          imageAlt="Brother Multifunktionssystem im Büro Zentrum Gera"
+          imageSrc="https://img.b2bpic.net/free-photo/young-woman-working-home_329181-4321.jpg"
+          imageAlt="Young woman during working at home"
           introDelay={1.2}
           kpis={[
             {
@@ -60,7 +60,7 @@ export default function HomePage() {
           title="Brother MFC-L8730CDW"
           subtitle="Das professionelle 4-in-1 Farblaser-Multifunktionsgerät für maximale Effizienz im Büroalltag – präsentiert vom Büro Zentrum Gera."
           specDocImageSrc="https://storage.googleapis.com/webild/users/user_3N6ityH59tAiQdBbk7VS5AfVFb0/uploaded-1797097015675-6ky1jjnl.jpg"
-          productImageSrc="photo://brother multifunktionsdrucker farblaser buero"
+          productImageSrc="https://img.b2bpic.net/free-photo/medium-shot-queer-model-working-office_23-2150325361.jpg"
           specs={[
             {
               icon: "printer",
@@ -141,8 +141,8 @@ export default function HomePage() {
               tag: "4-in-1 Highlight",
               description: "Farblaser-Multifunktionsgerät mit 31 S./Min., Duplex & NFC für anspruchsvolle Arbeitsgruppen.",
               href: "#brother-mfc",
-              imageSrc: "photo://brother laser printer office copier multifunktion",
-              imageAlt: "Brother MFC-L8730CDW Farblaser Multifunktionsgerät"
+              imageSrc: "https://img.b2bpic.net/free-photo/front-view-still-life-printer-composition_23-2149120744.jpg",
+              imageAlt: "Front view still life printer composition"
             },
             {
               title: "Mono- & Farblaserdrucker",
