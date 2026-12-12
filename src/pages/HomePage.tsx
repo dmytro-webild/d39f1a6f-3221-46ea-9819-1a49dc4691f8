@@ -30,7 +30,7 @@ export default function HomePage() {
             text: "Angebot in Gera anfordern",
             href: "#contact-dark-form-card"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/empty-company-desk-with-landline-phone-documents-work-financial-strategy-with-business-charts-startup-growth-nobody-table-with-professional-computer-close-up_482257-46115.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/empty-company-desk-with-landline-phone-documents-work-financial-strategy-with-business-charts-startup-growth-nobody-table-with-professional-computer-close-up_482257-46115.jpg?_wi=1"
           imageAlt="Empty company desk with landline phone and documents to work on financial strategy with business charts for startup grow"
           introDelay={1.2}
           kpis={[
@@ -141,7 +141,7 @@ export default function HomePage() {
               tag: "4-in-1 Highlight",
               description: "Farblaser-Multifunktionsgerät mit 31 S./Min., Duplex & NFC für anspruchsvolle Arbeitsgruppen.",
               href: "#brother-mfc",
-              imageSrc: "https://img.b2bpic.net/free-photo/empty-company-desk-with-landline-phone-documents-work-financial-strategy-with-business-charts-startup-growth-nobody-table-with-professional-computer-close-up_482257-46115.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/empty-company-desk-with-landline-phone-documents-work-financial-strategy-with-business-charts-startup-growth-nobody-table-with-professional-computer-close-up_482257-46115.jpg?_wi=2",
               imageAlt: "Empty company desk with landline phone and documents to work on financial strategy with business charts for startup grow"
             },
             {
@@ -165,7 +165,7 @@ export default function HomePage() {
               tag: "Seitenpreisverträge",
               description: "Automatische Tonerbelieferung und vorausschauende Wartung ohne Aufwand für Ihr Team.",
               href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/empty-company-desk-with-landline-phone-documents-work-financial-strategy-with-business-charts-startup-growth-nobody-table-with-professional-computer-close-up_482257-46115.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/empty-company-desk-with-landline-phone-documents-work-financial-strategy-with-business-charts-startup-growth-nobody-table-with-professional-computer-close-up_482257-46115.jpg?_wi=3",
               imageAlt: "Empty company desk with landline phone and documents to work on financial strategy with business charts for startup grow"
             },
             {
